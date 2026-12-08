@@ -326,12 +326,10 @@ p, li { text-wrap: pretty; }
 
 /* ---------- Author ---------- */
 .author {
-  display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px;
-  margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--ink);
-  font-size: 15px; color: var(--ink-soft);
+  display: flex; align-items: center; gap: 10px; margin-top: 40px;
+  font: 500 14px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
 }
-.author .avatar { width: 48px; height: 48px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font: 500 15px var(--mono); }
-.author strong { display: block; font-weight: 600; color: var(--ink); }
+.author::before { content: ''; width: 12px; height: 12px; background: var(--accent); flex: none; }
 
 /* ---------- 404 ---------- */
 .code-404 { font: 500 clamp(80px, 18vw, 200px)/1 var(--mono); letter-spacing: -0.06em; color: var(--accent); }

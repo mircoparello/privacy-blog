@@ -3,12 +3,9 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export const SITE = {
   name: 'Privacy Out Loud',
   author: 'Francesca Bucci',
-  initials: 'FB',
   email: 'privacyoutloud@gmail.com',
   description:
     'A data protection professional writing about GDPR, the EU AI Act, privacy engineering, and what comes next for digital rights.',
-  authorBio:
-    'Data protection professional. Writing about GDPR, the EU AI Act, and the frontiers of digital privacy.',
   locale: 'it-IT',
 };
 
