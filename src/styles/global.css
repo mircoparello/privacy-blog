@@ -15,7 +15,7 @@
   --surface: #f0f0ec;
   --ink: #0a0a0a;
   --ink-soft: #555552;
-  --ink-faint: #858580;
+  --ink-faint: #6b6b67;
   --line: #e2e2de;
   --line-strong: #b9b9b3;
   --accent: var(--accent-light);
@@ -41,7 +41,7 @@
     --surface: #161618;
     --ink: #f2f2f2;
     --ink-soft: #a3a3a3;
-    --ink-faint: #737373;
+    --ink-faint: #858585;
     --line: #232325;
     --line-strong: #3a3a3d;
     --accent: var(--accent-dark);
@@ -54,7 +54,7 @@
   --surface: #161618;
   --ink: #f2f2f2;
   --ink-soft: #a3a3a3;
-  --ink-faint: #737373;
+  --ink-faint: #858585;
   --line: #232325;
   --line-strong: #3a3a3d;
   --accent: var(--accent-dark);
@@ -252,6 +252,8 @@ p, li { text-wrap: pretty; }
 .sheet > div { padding: 12px 16px 12px 0; }
 .sheet > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
 .sheet dt { margin-bottom: 2px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+.sheet a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.sheet a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .sheet--text { font: 400 15px/1.5 var(--sans); }
 .sheet--text dt { font-family: var(--mono); }
 @media (max-width: 760px) {

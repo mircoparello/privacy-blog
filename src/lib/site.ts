@@ -5,7 +5,7 @@ export const SITE = {
   author: 'Francesca Bucci',
   email: 'privacyoutloud@gmail.com',
   description:
-    'A data protection professional writing about GDPR, the EU AI Act, privacy engineering, and what comes next for digital rights.',
+    'Domande umane su questioni digitali: un blog su privacy, etica dei dati, nuove tecnologie e diritti.',
   locale: 'it-IT',
 };
 
@@ -13,10 +13,19 @@ export type Article = CollectionEntry<'articles'>;
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** Prefixes an internal path with the configured base (e.g. /privacy-blog). */
-export const url = (path = '/') => `${BASE}${path.startsWith('/') ? path : `/${path}`}`;
+/**
+ * Prefixes an internal path with the configured base (e.g. /privacy-blog).
+ * Pages get a trailing slash, since GitHub Pages redirects to it; files (favicon.ico, og images) don't.
+ */
+export const url = (path = '/') => {
+  const full = `${BASE}${path.startsWith('/') ? path : `/${path}`}`;
+  return full.endsWith('/') || /\.[a-z0-9]+$/i.test(full) ? full : `${full}/`;
+};
 
 export const articleUrl = (a: Article) => url(`/articles/${a.id}`);
+
+/** The archive page, filtered by a tag. */
+export const tagUrl = (tag: string) => `${url('/articles')}?tag=${encodeURIComponent(tag)}`;
 
 /** All articles, newest first. */
 export async function getArticles(): Promise<Article[]> {

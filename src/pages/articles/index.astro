@@ -36,15 +36,25 @@ const tags = [...new Set(articles.flatMap((a) => a.data.tags))].sort((a, b) => a
       const buttons = [...bar.querySelectorAll('button')];
       const items = [...document.querySelectorAll('.index > li')];
       bar.classList.add('is-ready');
-      bar.addEventListener('click', (e) => {
-        const btn = e.target.closest('button');
-        if (!btn) return;
+      const select = (btn) => {
         const tag = btn.dataset.tag;
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         items.forEach((li) => {
           li.hidden = Boolean(tag) && !JSON.parse(li.dataset.tags || '[]').includes(tag);
         });
+      };
+      bar.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        select(btn);
+        // Keep the address in step with the filter, so it can be shared or reloaded.
+        const { tag } = btn.dataset;
+        history.replaceState(null, '', location.pathname + (tag ? `?tag=${encodeURIComponent(tag)}` : ''));
       });
+      // Tags on article pages link here with ?tag=…
+      const wanted = new URLSearchParams(location.search).get('tag');
+      const initial = wanted && buttons.find((b) => b.dataset.tag === wanted);
+      if (initial) select(initial);
     })();
   </script>
 </Base>
